@@ -1,0 +1,72 @@
+services:
+  
+  postgres-db:
+
+    image: postgres:16
+
+    container_name: postgres-db
+
+    environment:
+      POSTGRES_USER: shopsphere
+      POSTGRES_PASSWORD: shopsphere123
+      POSTGRES_DB: shopsphere
+
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+    ports:
+      - "5432:5432"
+
+  shopsphere-api:
+
+    build:
+      context: ./backend
+
+    container_name: shopsphere-api
+
+    environment:
+      DB_USER: shopsphere
+      DB_PASSWORD: shopsphere123
+      DB_HOST: postgres-db
+      DB_PORT: "5432"
+      DB_NAME: shopsphere
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      - postgres-db
+
+  shopsphere-frontend:
+
+    build:
+      context: ./frontend
+
+    container_name: shopsphere-frontend
+
+    ports:
+      - "8080:80"
+
+    depends_on:
+      - shopsphere-api
+
+  nginx:
+
+    image: nginx:latest
+
+    container_name: shopsphere-nginx
+
+    ports:
+      - "8081:80"
+
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro,Z
+
+    depends_on:
+      - shopsphere-api
+      - shopsphere-frontend
+
+volumes:
+
+  postgres-data:
+

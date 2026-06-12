@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShopSphere</title>
+</head>
+<body>
+
+<h1>Welcome to ShopSphere</h1>
+
+<p>Containerized DevOps Learning Project</p>
+
+<button onclick="checkHealth()">
+Check Backend Health
+</button>
+
+<pre id="output"></pre>
+
+<script>
+
+async function checkHealth() {
+
+    const response = await fetch(
+        "http://localhost:8000/health"
+    );
+
+    const data = await response.json();
+
+    document.getElementById("output")
+        .innerText =
+        JSON.stringify(data,null,2);
+}
+
+</script>
+
+</body>
+</html>
